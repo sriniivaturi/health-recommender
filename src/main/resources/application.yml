@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: health-recommender
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/healthdb?stringtype=unspecified
+    username: ${DB_USER:postgres}
+    password: ${DB_PASS:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  ai:
+    openai:
+      api-key: ${OPEN_API_KEY}
+      embedding:
+        options:
+          model: text-embedding-3-small
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.3
+
+    vectorstore:
+      redis:
+        uri: ${REDIS_URI:redis://localhost:6379}
+        index: default-index
+        prefix: "llm:health:v1:"
+        initialize-schema: true
+        embedding-dimension: 1536
+
+semantic:
+  cache:
+    similarity-threshold: 0.75
+    ttl-hours: 24
+
+logging:
+  level:
+    com.healthrec: DEBUG
+    org.springframework.ai: INFO
